@@ -70,22 +70,22 @@ $notice = "<div class='errorNotice'><p>No MatchPlay link provided.</p><p>The URL
 // Query the various JSON blobs from MatchPlay
 // Documentation: https://matchplay.events/api-docs/#/Matchplay
 
-//$json = file_get_contents('https://app.matchplay.events/api/tournaments/' . $matchplaylink . '?includePlayers=true&includeArenas=true');
+//$json = file_get_contents('https://api.matchplay.events/api/tournaments/' . $matchplaylink . '?includePlayers=true&includeArenas=true');
 //$obj = json_decode($json,TRUE);
 //$obj_decode = json_decode($json, TRUE);
 
-//$json_results = file_get_contents('https://app.matchplay.events/api/tournaments/' . $matchplaylink . '/games');
+//$json_results = file_get_contents('https://api.matchplay.events/api/tournaments/' . $matchplaylink . '/games');
 //$obj_results = json_decode($json_results, TRUE);
 
-//$json_standings = file_get_contents('https://app.matchplay.events/api/tournaments/' . $matchplaylink . '/standings');
+//$json_standings = file_get_contents('https://api.matchplay.events/api/tournaments/' . $matchplaylink . '/standings');
 //$obj_standings = json_decode($json_standings, TRUE);
 
-$obj           = matchplay_fetch('https://app.matchplay.events/api/tournaments/' . $matchplaylink . '?includePlayers=true&includeArenas=true');
+$obj           = matchplay_fetch('https://api.matchplay.events/api/tournaments/' . $matchplaylink . '?includePlayers=true&includeArenas=true');
 $obj_decode    = $obj; // same data, no need to fetch twice
 
-$obj_results   = matchplay_fetch('https://app.matchplay.events/api/tournaments/' . $matchplaylink . '/games');
+$obj_results   = matchplay_fetch('https://api.matchplay.events/api/tournaments/' . $matchplaylink . '/games');
 
-$obj_standings = matchplay_fetch('https://app.matchplay.events/api/tournaments/' . $matchplaylink . '/standings');
+$obj_standings = matchplay_fetch('https://api.matchplay.events/api/tournaments/' . $matchplaylink . '/standings');
 
 
 // Default font size in the CSS to 24px, or override it.
@@ -483,7 +483,7 @@ $countcheck = count($obj_results['data']);
 // HEADER
 // ********************	
 
-echo "<div class='PageHeader'>MatchPlay Pinball Teams: " . $tournament . "  <a href=https://app.matchplay.events/tournaments/" . $url_label . ">https://app.matchplay.events/tournaments/" . $url_label . "</a>";
+echo "<div class='PageHeader'>MatchPlay Pinball Teams: " . $tournament . "  <a href=https://app.matchplay.events/tournaments/" . $url_label . ">https://api.matchplay.events/tournaments/" . $url_label . "</a>";
 if($round_status == "completed")
 	{
 	  echo "<span class='notice'>ROUND COMPLETE</span></div>";
@@ -661,6 +661,7 @@ while($i <= $countcheckcounter){
               'groupname' => $groupname,
               'groupnumber' => $igroup,
               'teamname' => $teamname,
+              'gameindex' => $obj_results['data'][$i]['index'],
              )
 
      );
@@ -683,7 +684,12 @@ usort($array_test, function($a, $b)
     $name = strcmp($a['arenaname'], $b['arenaname']);
     if($name === 0)
     {
-        return $b['teamgamescore'] - $a['teamgamescore'];
+        $score = $b['teamgamescore'] <=> $a['teamgamescore'];
+        if($score === 0)
+        {
+            return $a['gameindex'] <=> $b['gameindex'];
+        }
+        return $score;
     }
     return $name;
 });
@@ -704,6 +710,7 @@ echo "<h1>Standings</h1>";
 echo "<table class='standingsTable'>";
 echo "<tr>";
 echo "<th>Game</th>";
+echo "<th>Order</th>";
 echo "<th>Team</th>";
 echo "<th>Rank</th>";
 echo "<th>Points</th>";
@@ -796,6 +803,7 @@ if($gamecheck !== $gamecheckprior)
 {
 echo "<td class='game_" . $array_test[$i]['opdbID'] . "' rowspan=" . $gamerowspan . ">Game: " . $array_test[$i]['arenaname'] . "</td>";
 }
+echo "<td class='rank'>" . ($array_test[$i]['gameindex'] + 1) . "</td>";
 echo "<td class='team" . $array_test[$i]['groupnumber'] . "'>" . $array_test[$i]['teamname'] . "</td>";
 echo "<td class='rank'>" . $gameranktable . "</td>";
 echo "<td class='rank team" . $array_test[$i]['groupnumber'] . "_dark'>" . $gamepointstable . "</td>";
@@ -1111,6 +1119,6 @@ $array_player[$player_name] = $gamepointstable + $player_points;
 </div>
 <!-- FOOTER AREA -->
 	
-  <div class="footer">Team Match Play v14.0.0 | Data: <a href='http://matchplay.events'>matchplay.events</a> | Scoreboard: <a href='http://www.pinballspinner.com'>pinballspinner.com</a> | CSS: <a href='http://www.markrmiles.com/'>markrmiles.com</a></div>	
+  <div class="footer">Team Match Play v15.0.0 | Data: <a href='http://matchplay.events'>matchplay.events</a> | Scoreboard: <a href='http://www.pinballspinner.com'>pinballspinner.com</a> | CSS: <a href='http://www.markrmiles.com/'>markrmiles.com</a></div>	
 
 </body>
