@@ -118,7 +118,7 @@ echo $tournament;
 
 <!-- CSS
 �������������������������������������������������� -->
-<link rel="stylesheet" href="https://pinballspinner.com/links/opdb_group_backglasses.css">
+<link rel="stylesheet" href="https://pinballspinner.com/utils/opdb_group_backglasses.css">
 
 <!-- Stylesheet -->
 	<style>
@@ -1119,6 +1119,6 @@ $array_player[$player_name] = $gamepointstable + $player_points;
 </div>
 <!-- FOOTER AREA -->
 	
-  <div class="footer">Team Match Play v15.0.0 | Data: <a href='http://matchplay.events'>matchplay.events</a> | Scoreboard: <a href='http://www.pinballspinner.com'>pinballspinner.com</a> | CSS: <a href='http://www.markrmiles.com/'>markrmiles.com</a></div>	
+  <div class="footer">Team Match Play v16.0.0 | Data: <a href='http://matchplay.events'>matchplay.events</a> | Scoreboard: <a href='http://www.pinballspinner.com'>pinballspinner.com</a> | CSS: <a href='http://www.markrmiles.com/'>markrmiles.com</a></div>	
 
 </body>
